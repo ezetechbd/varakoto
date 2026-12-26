@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b6b53">
+  <meta name="description" content="ভাড়া কত? — ঢাকা ও চট্টগ্রাম সিটির বাস ভাড়ার তালিকা। লগইন ছাড়াই রুট ও স্টপ বেছে বিআরটিএ নির্ধারিত বাস ভাড়া দেখুন।">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="ভাড়া কত?">
+  <title>ভাড়া কত? — ঢাকা ও চট্টগ্রাম সিটির বাস ভাড়ার তালিকা</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <svg class="hero-pattern" viewBox="0 0 420 190" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-20 138 C 70 40, 150 180, 230 96 S 370 32, 460 90" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
+        <path d="M-30 60 C 60 130, 170 10, 270 58 S 400 150, 470 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="1 8" stroke-linecap="round"/>
+        <circle cx="78" cy="92" r="5" fill="currentColor"/>
+        <circle cx="230" cy="96" r="5" fill="currentColor"/>
+        <circle cx="352" cy="68" r="5" fill="currentColor"/>
+      </svg>
+
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <rect x="9" y="9" width="30" height="26" rx="7" fill="#0b6b53"/>
+            <rect x="12" y="13" width="24" height="10" rx="3" fill="#fff8e7"/>
+            <rect x="12" y="26" width="24" height="3" rx="1.5" fill="#f2b84b"/>
+            <circle cx="16.5" cy="35.5" r="3.8" fill="#0b4f3f"/>
+            <circle cx="31.5" cy="35.5" r="3.8" fill="#0b4f3f"/>
+            <circle cx="16.5" cy="35.5" r="1.5" fill="#fff8e7"/>
+            <circle cx="31.5" cy="35.5" r="1.5" fill="#fff8e7"/>
+            <circle cx="16" cy="22.5" r="1.7" fill="#f2b84b"/>
+            <circle cx="32" cy="22.5" r="1.7" fill="#f2b84b"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>ভাড়া কত?</h1>
+          <p>ঢাকা ও চট্টগ্রাম সিটির বাস ভাড়ার তালিকা</p>
+        </div>
+      </div>
+
+      <div class="hero-badges" aria-hidden="true">
+        <span class="hero-chip">লগইন লাগবে না</span>
+        <span class="hero-chip">অফলাইনেও চলে</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="finder-card" aria-label="রুট ও ভাড়া খুঁজুন">
+        <div class="city-switch" role="group" aria-label="শহর নির্বাচন">
+          <button id="cityDhakaBtn" type="button" class="city-btn" data-city="ঢাকা" aria-pressed="false">ঢাকা</button>
+          <button id="cityCtgBtn" type="button" class="city-btn is-active" data-city="চট্টগ্রাম" aria-pressed="true">চট্টগ্রাম</button>
+        </div>
+
+        <div class="search-block">
+          <label for="searchInput" class="field-label">রুট বা স্টপ খুঁজুন</label>
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M20 20l-3.5-3.5"></path>
+            </svg>
+            <input
+              id="searchInput"
+              type="search"
+              inputmode="search"
+              placeholder="যেমন: নিউ মার্কেট, এয়ারপোর্ট, রুট ১..."
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded="false"
+              aria-controls="searchSuggestions"
+              aria-describedby="searchHint"
+            >
+            <button id="clearSearch" type="button" class="clear-btn" aria-label="সার্চ মুছুন" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18"></path>
+              </svg>
+            </button>
+          </div>
+          <ul id="searchSuggestions" class="suggestions" role="listbox" aria-label="সার্চ ফলাফল" hidden></ul>
+          <p id="searchHint" class="field-hint">রুটের নাম, নম্বর বা যেকোনো স্টপ লিখে খুঁজুন</p>
+        </div>
+
+        <div class="or-divider" aria-hidden="true"><span>অথবা তালিকা থেকে বাছুন</span></div>
+
+        <div class="route-select-block">
+          <label for="routeSelect" class="field-label">বাসের রুট</label>
+          <div class="select-wrap select-wrap--route">
+            <select id="routeSelect">
+              <option value="">রুট নির্বাচন করুন...</option>
+            </select>
+            <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9l6 6 6-6"></path>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section id="tripSection" class="trip-card" aria-label="স্টপ নির্বাচন" hidden>
+        <div class="trip-head">
+          <div class="trip-head-text">
+            <span class="route-pill" id="activeRoutePill">রুট নং-০১</span>
+            <h2 id="activeRouteName">রুটের নাম</h2>
+          </div>
+          <span class="total-km" id="routeTotalKm">মোট ০ কি.মি.</span>
+        </div>
+
+        <div class="stop-fields">
+          <div class="stop-field">
+            <span class="stop-dot stop-dot--from" aria-hidden="true"></span>
+            <div class="stop-field-body">
+              <label for="fromSelect" class="field-label">কোথা থেকে</label>
+              <div class="select-wrap select-wrap--stop">
+                <select id="fromSelect"></select>
+                <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="stop-connector" aria-hidden="true"><i></i><i></i><i></i></div>
+
+          <div class="stop-field">
+            <span class="stop-dot stop-dot--to" aria-hidden="true"></span>
+            <div class="stop-field-body">
+              <label for="toSelect" class="field-label">কোথায় যাবেন</label>
+              <div class="select-wrap select-wrap--stop">
+                <select id="toSelect"></select>
+                <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <button id="swapBtn" type="button" class="swap-btn" aria-label="ওঠা ও নামার স্টপ উল্টে দিন" title="উল্টো দিক">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 4v15M8 19l-3-3M8 19l3-3M16 20V5M16 5l3 3M16 5l-3 3"></path>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <section id="resultWrap" class="result-wrap" aria-live="polite">
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 37c5-3 4-8 9-8s4 5 9 5 5-7 10-7"></path>
+              <circle cx="10" cy="37" r="2.4" fill="currentColor" stroke="none"></circle>
+              <circle cx="38" cy="27" r="2.4" fill="currentColor" stroke="none"></circle>
+              <path d="M15 19h18M24 10v18"></path>
+            </svg>
+          </div>
+          <p>উপরে সার্চ করুন বা তালিকা থেকে রুট বাছুন, তারপর স্টপ নির্বাচন করলেই ভাড়া দেখাবে।</p>
+        </div>
+
+        <div id="sameStopNotice" class="notice-card" hidden>
+          <span class="notice-icon" aria-hidden="true">!</span>
+          <p>একই স্টপ থেকে একই স্টপে যাওয়ার ভাড়া নেই। অন্য স্টপ বাছুন বা উল্টো দিকের বাটনে চাপুন।</p>
+        </div>
+
+        <article id="resultCard" class="result-card" hidden>
+          <div class="result-top">
+            <span class="result-badge" id="resultRouteBadge">রুট নং-০১</span>
+            <span class="result-km-pill" id="resultKmPill">০ কি.মি.</span>
+          </div>
+
+          <div class="result-path">
+            <span class="result-stop" id="resultFrom">শুরুর স্টপ</span>
+            <span class="result-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 12h15M13 6l6 6-6 6"></path>
+              </svg>
+            </span>
+            <span class="result-stop" id="resultTo">শেষের স্টপ</span>
+          </div>
+
+          <div class="result-main">
+            <div class="fare-block">
+              <span class="fare-label">নির্ধারিত ভাড়া</span>
+              <div class="fare-value">
+                <span class="fare-currency">৳</span><span id="resultFare">০</span>
+              </div>
+            </div>
+            <div class="fare-meta">
+              <div class="meta-row">
+                <span>দূরত্ব</span>
+                <strong id="resultDistance">০.০ কি.মি.</strong>
+              </div>
+              <div class="meta-row">
+                <span>ভাড়ার হার</span>
+                <strong>৳২.৭০ / কি.মি.</strong>
+              </div>
+              <div class="meta-row">
+                <span>বাসের রুট</span>
+                <strong id="resultRouteName">রুট</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-foot">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 6L9 17l-5-5"></path>
+            </svg>
+            <span>বিআরটিএ নির্ধারিত ভাড়া · সর্বনিম্ন ১০ টাকা</span>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <section class="faq-block" aria-label="সাধারণ প্রশ্ন">
+        <h2 class="faq-title">সাধারণ প্রশ্ন (FAQ)</h2>
+        <details class="faq-item">
+          <summary>ভাড়া কীভাবে হিসাব হয়?</summary>
+          <p>দুই স্টপের অফিসিয়াল দূরত্বের (কি.মি.) সাথে ২.৭০ টাকা/কিমি গুণ করে পূর্ণ টাকায় রাউন্ড করা হয়। ভগ্নাংশ ৫০ পয়সা বা তার বেশি হলে পরবর্তী টাকা এবং কম হলে আগের টাকা ধরা হয়।</p>
+        </details>
+        <details class="faq-item">
+          <summary>সর্বনিম্ন ভাড়া কত? গ্যাসচালিত বাসেও কি একই হার?</summary>
+          <p>সর্বনিম্ন ভাড়া ১০ টাকা। ঢাকার চার্ট অনুযায়ী এই ২.৭০ টাকা/কিমি হার গ্যাসচালিত যানবাহনের ক্ষেত্রে প্রযোজ্য নয়।</p>
+        </details>
+        <details class="faq-item">
+          <summary>ঢাকা ও চট্টগ্রামের মধ্যে কীভাবে বদলাবো?</summary>
+          <p>স্ক্রিনের উপরে ঢাকা/চট্টগ্রাম বাটনে চাপ দিলেই শহর বদলায়। রুটের তালিকা, সার্চ ও স্টপ — সবই সেই শহরের তথ্য অনুযায়ী দেখায়। লগইন লাগে না।</p>
+        </details>
+        <details class="faq-item">
+          <summary>ইন্টারনেট বন্ধ থাকলেও কি অ্যাপ চলবে?</summary>
+          <p>হ্যাঁ। একবার খোলার পর অ্যাপ ও সব রুটের তথ্য ব্রাউজারে ক্যাশ হয়ে যায়; এরপর ইন্টারনেট ছাড়াই ব্যবহার করা যায়।</p>
+        </details>
+        <details class="faq-item">
+          <summary>ভাড়ার তালিকার তথ্যসূত্র কী?</summary>
+          <p>বিআরটিএ ঢাকা ও চট্টগ্রাম বিভাগীয় কার্যালয়ের ভাড়া চার্ট থেকে নেওয়া — ঢাকা: ২২ সেপ্টেম্বর ২০২৬-এর চার্ট (প্রজ্ঞাপন নং-৩৫.০০.০০০০.০২০.২৬.০০৫.১৬-৫৪০), চট্টগ্রাম: ২৩ এপ্রিল ২০২৬-এর চার্ট। ২২ সেপ্টেম্বর ২০২৬ থেকে উভয় সিটিতে ২.৭০ টাকা/কিমি হার কার্যকর।</p>
+        </details>
+      </section>
+
+      <div class="note-box">
+        <strong>জেনে রাখুন</strong>
+        <p>প্রতি যাত্রী প্রতি কিলোমিটারে ২.৭০ টাকা। ভাড়া ভগ্নাংশ হলে ৫০ পয়সা বা তার বেশি পরবর্তী পূর্ণ টাকায় এবং ৫০ পয়সার কম পূর্ববর্তী পূর্ণ টাকায় হিসাব করা হয়। সর্বনিম্ন ভাড়া ১০ টাকা।</p>
+        <p class="note-extra">চার্টে বাস কোম্পানির নাম নেই, তাই রুট নম্বর ও টার্মিনালের নাম দিয়ে বাস শনাক্ত করা হয়েছে। এই ভাড়া বৃদ্ধি গ্যাসচালিত যানবাহনের ক্ষেত্রে প্রযোজ্য নয়।</p>
+      </div>
+      <p class="source">তথ্যসূত্র: বিআরটিএ ঢাকা ও চট্টগ্রাম বিভাগীয় কার্যালয়ের ভাড়া চার্ট, ২২ সেপ্টেম্বর ২০২৬</p>
+      <p class="offline-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12.5a10 10 0 0114 0M8.5 16a5.5 5.5 0 017 0"></path>
+          <circle cx="12" cy="19.2" r="1" fill="currentColor" stroke="none"></circle>
+        </svg>
+        একটি ওয়েব অ্যাপ · একবার খুললে অফলাইনেও কাজ করে
+      </p>
+      <p class="emergency-line">জরুরী নাম্বার ☎️ ৯৯৯</p>
+      <p class="privacy-line"><a href="privacy.html">গোপনীয়তা নীতি</a></p>
+
+      <div class="share-block">
+        <strong>শেয়ার করুন</strong>
+        <div class="share-links">
+          <a class="share-link" data-share="facebook" href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a class="share-link" data-share="whatsapp" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a class="share-link" data-share="x" href="#" target="_blank" rel="noopener noreferrer">X</a>
+          <button type="button" class="share-link share-copy" data-share="copy">লিংক কপি করুন</button>
+          <button type="button" class="share-link share-native" data-share="native" hidden>শেয়ার করুন</button>
+        </div>
+        <p class="share-status" id="shareStatus" aria-live="polite"></p>
+      </div>
+
+      <p class="credit-line">Develop by SHARIF ©2026</p>
+    </footer>
+  </div>
+
+  <noscript>
+    <p class="noscript-note">এই অ্যাপটি ব্যবহার করতে ব্রাউজারে জাভাস্ক্রিপ্ট চালু থাকা প্রয়োজন।</p>
+  </noscript>
+
+  <script src="data/routes.js"></script>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
